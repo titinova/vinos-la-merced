@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinos y Macerados La Merced | Valle de Huaral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0807',
+            cava: '#140F0D',
+            gold: '#D4AF37',
+            goldsoft: '#E6CC7A',
+            cream: '#F5F1EB',
+            stone: '#A89F94',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #0B0807; color: #F5F1EB; }
+    .gold-line { background: linear-gradient(90deg, transparent, rgba(212,175,55,.65), transparent); }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-cream">
+  <header class="sticky top-0 z-40 border-b border-gold/20 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <a href="#top" class="flex items-baseline gap-2.5">
+        <span class="font-serif text-2xl font-semibold tracking-wide text-cream">La Merced</span>
+        <span class="text-[11px] uppercase tracking-[0.22em] text-gold">Huaral</span>
+      </a>
+      <nav class="hidden items-center gap-7 text-xs uppercase tracking-[0.18em] text-stone md:flex">
+        <a href="#catalogo" class="transition hover:text-gold">Catálogo</a>
+        <a href="#historia" class="transition hover:text-gold">Origen</a>
+        <a href="#pedidos" class="transition hover:text-gold">Pedidos</a>
+      </nav>
+      <button id="open-cart" class="relative rounded-full border border-gold/50 bg-gold/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-goldsoft transition hover:bg-gold hover:text-obsidian">
+        Pedido (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section id="top" class="relative overflow-hidden border-b border-gold/15 bg-gradient-to-b from-cava via-obsidian to-obsidian py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="text-xs uppercase tracking-[0.28em] text-gold">Bodega Artesanal · Valle de Huaral</p>
+      <h1 class="mt-4 max-w-3xl font-serif text-5xl font-semibold leading-[1.03] text-cream md:text-7xl">
+        Macerados con carácter, <span class="italic text-goldsoft">servidos sin prisa.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-sm leading-relaxed text-stone md:text-base">
+        Selección de vinos, macerados frutales y bebidas de edición limitada elaboradas en Huaral. Consulta precios vigentes y envía tu pedido directo por WhatsApp.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#catalogo" class="rounded-full bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-obsidian transition hover:bg-goldsoft">
+          Explorar catálogo
+        </a>
+        <span id="catalog-status" class="self-center text-xs text-stone">Catálogo base activo</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="catalogo" class="mx-auto max-w-6xl px-5 py-16">
+    <div class="flex flex-col justify-between gap-4 border-b border-gold/15 pb-6 md:flex-row md:items-end">
+      <div>
+        <p class="text-xs uppercase tracking-[0.22em] text-gold">Carta Vigente</p>
+        <h2 class="mt-1 font-serif text-4xl font-semibold text-cream">Nuestras etiquetas</h2>
+      </div>
+      <div id="filters" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <div id="product-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <section id="historia" class="border-y border-gold/15 bg-cava py-16">
+    <div class="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-3">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-gold">01 · Materia prima</p>
+        <h3 class="mt-2 font-serif text-2xl text-cream">Fruta del valle</h3>
+        <p class="mt-2 text-sm text-stone">Selección por madurez y perfil aromático para lograr extracciones limpias y equilibradas.</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-gold">02 · Lotes cuidados</p>
+        <h3 class="mt-2 font-serif text-2xl text-cream">Trazabilidad directa</h3>
+        <p class="mt-2 text-sm text-stone">Cada presentación indica su formato y graduación alcohólica estimada (ABV) para facilitar tu elección.</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-gold">03 · Atención ágil</p>
+        <h3 class="mt-2 font-serif text-2xl text-cream">Coordinación por WhatsApp</h3>
+        <p class="mt-2 text-sm text-stone">Reparto local en Huaral y envíos coordinados para licorerías, restaurantes y eventos.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="pedidos" class="mx-auto max-w-6xl px-5 py-12 text-xs text-stone">
+    <div class="gold-line mb-8 h-px w-full"></div>
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <p><strong class="text-cream">Vinos y Macerados La Merced</strong> · Venta exclusiva para mayores de 18 años. Beba con moderación.</p>
+      <p>Precios expresados en soles (S/)</p>
+    </div>
+  </footer>
+
+  <aside id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm">
+    <div class="ml-auto flex h-full w-full max-w-md flex-col bg-cava border-l border-gold/25 p-6">
+      <div class="flex items-center justify-between border-b border-gold/15 pb-4">
+        <h3 class="font-serif text-2xl text-cream">Tu pedido</h3>
+        <button id="close-cart" class="rounded-lg border border-white/15 px-3 py-1 text-xs text-stone hover:text-cream">Cerrar</button>
+      </div>
+      <div id="cart-items" class="my-5 flex-1 space-y-3 overflow-y-auto"></div>
+      <div class="space-y-3 border-t border-gold/15 pt-4">
+        <input id="client-name" type="text" placeholder="Tu nombre o negocio" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-cream outline-none focus:border-gold" />
+        <input id="client-note" type="text" placeholder="Dirección o referencia en Huaral" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-cream outline-none focus:border-gold" />
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-stone">Total estimado</span>
+          <span id="cart-total" class="text-lg font-bold text-goldsoft">S/ 0.00</span>
+        </div>
+        <button id="send-whatsapp" class="w-full rounded-xl bg-gold py-3 text-xs font-bold uppercase tracking-[0.16em] text-obsidian transition hover:bg-goldsoft">
+          Enviar pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const WHATSAPP_NUMBER = '51920318156'; // Reemplaza con tu número real de Perú (51 + 9 dígitos)
+
+    const FALLBACK_PRODUCTS = [
+      { id: 'anis', name: 'Macerado de Anís', category: 'Macerados', presentation: '750 ml', abv: '24% ABV', price: 32.0, notes: 'Aroma herbal limpio, final cálido y especiado.', active: true },
+      { id: 'naranja', name: 'Macerado de Naranja', category: 'Macerados', presentation: '750 ml', abv: '22% ABV', price: 30.0, notes: 'Cáscara cítrica brillante con dulzor equilibrado.', active: true },
+      { id: 'higo', name: 'Macerado de Higo', category: 'Macerados', presentation: '750 ml', abv: '23% ABV', price: 35.0, notes: 'Textura envolvente, ideal para sobremesa.', active: true },
+      { id: 'borgona', name: 'Vino Borgoña Artesanal', category: 'Vinos', presentation: '750 ml', abv: '12% ABV', price: 28.0, notes: 'Frutal, redondo y fácil de maridar.', active: true },
+      { id: 'pomelo', name: 'Macerado de Pomelo', category: 'Macerados', presentation: '750 ml', abv: '21% ABV', price: 31.0, notes: 'Notas cítricas secas y refrescantes.', active: true },
+      { id: 'cafe', name: 'Licor de Café', category: 'Licores', presentation: '500 ml', abv: '20% ABV', price: 34.0, notes: 'Tueste intenso con retrogusto a cacao.', active: true },
+      { id: 'spark-5', name: 'Refrescante Botánico 5%', category: 'Línea 5% ABV', presentation: '330 ml', abv: '5% ABV', price: 12.0, notes: 'Ligero, chispeante y listo para frío.', active: true },
+    ];
+
+    let products = [...FALLBACK_PRODUCTS];
+    let activeCategory = 'Todos';
+    let cart = [];
+
+    const fmt = (n) => `S/ ${Number(n || 0).toFixed(2)}`;
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('./productos.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('no json');
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : data.products;
+        if (Array.isArray(list) && list.length) {
+          products = list.filter((p) => p.active !== false);
+          document.getElementById('catalog-status').textContent = 'Sincronizado con productos.json';
+        }
+      } catch {
+        products = FALLBACK_PRODUCTS.filter((p) => p.active !== false);
+      }
+      renderFilters();
+      renderGrid();
+    }
+
+    function renderFilters() {
+      const cats = ['Todos', ...new Set(products.map((p) => p.category).filter(Boolean))];
+      const el = document.getElementById('filters');
+      el.innerHTML = cats.map((c) => {
+        const active = c === activeCategory;
+        return `<button data-cat="${c}" class="cat-btn rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.14em] transition ${
+          active ? 'border-gold bg-gold text-obsidian font-semibold' : 'border-white/15 text-stone hover:border-gold/50 hover:text-cream'
+        }">${c}</button>`;
+      }).join('');
+      el.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const list = activeCategory === 'Todos' ? products : products.filter((p) => p.category === activeCategory);
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = list.map((p) => `
+        <article class="flex flex-col justify-between rounded-2xl border border-gold/20 bg-cava p-6 transition hover:border-gold/55">
+          <div>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-gold">
+              <span>${p.category || 'Edición'}</span>
+              <span class="text-stone">${p.abv || ''}</span>
+            </div>
+            <h3 class="mt-3 font-serif text-2xl font-semibold text-cream">${p.name}</h3>
+            <p class="mt-1 text-xs text-stone">${p.presentation || 'Presentación estándar'}</p>
+            <p class="mt-3 text-sm leading-relaxed text-cream/80">${p.notes || ''}</p>
+          </div>
+          <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+            <span class="text-xl font-semibold text-goldsoft">${fmt(p.price)}</span>
+            <button data-id="${p.id}" class="add-btn rounded-xl border border-gold/60 bg-gold/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-goldsoft transition hover:bg-gold hover:text-obsidian">
+              Agregar
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.id));
+      });
+    }
+
+    function addToCart(id) {
+      const prod = products.find((p) => String(p.id) === String(id));
+      if (!prod) return;
+      const found = cart.find((i) => i.id === prod.id);
+      if (found) found.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, presentation: prod.presentation || '', price: Number(prod.price) || 0, qty: 1 });
+      renderCart();
+      openCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((acc, i) => acc + i.qty, 0);
+      const total = cart.reduce((acc, i) => acc + i.qty * i.price, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-total').textContent = fmt(total);
+
+      const container = document.getElementById('cart-items');
+      if (!cart.length) {
+        container.innerHTML = '<p class="py-10 text-center text-sm text-stone">Aún no agregas botellas a tu pedido.</p>';
+        return;
+      }
+      container.innerHTML = cart.map((i) => `
+        <div class="flex items-center justify-between rounded-xl border border-white/10 bg-obsidian p-3.5">
+          <div>
+            <p class="text-sm font-semibold text-cream">${i.name}</p>
+            <p class="text-xs text-stone">${i.presentation} · ${fmt(i.price)} c/u</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button data-id="${i.id}" data-d="-1" class="qty-btn h-7 w-7 rounded-lg border border-white/15 text-xs">-</button>
+            <span class="w-5 text-center text-xs font-semibold">${i.qty}</span>
+            <button data-id="${i.id}" data-d="1" class="qty-btn h-7 w-7 rounded-lg border border-white/15 text-xs">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.qty-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const item = cart.find((x) => String(x.id) === String(b.dataset.id));
+          if (!item) return;
+          item.qty += Number(b.dataset.d);
+          cart = cart.filter((x) => x.qty > 0);
+          renderCart();
+        });
+      });
+    }
+
+    const drawer = document.getElementById('cart-drawer');
+    const openCart = () => drawer.classList.remove('hidden');
+    const closeCart = () => drawer.classList.add('hidden');
+    document.getElementById('open-cart').addEventListener('click', openCart);
+    document.getElementById('close-cart').addEventListener('click', closeCart);
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) closeCart(); });
+
+    document.getElementById('send-whatsapp').addEventListener('click', () => {
+      if (!cart.length) return;
+      const name = document.getElementById('client-name').value.trim() || 'Cliente';
+      const note = document.getElementById('client-note').value.trim() || 'Por coordinar';
+      const lines = cart.map((i) => `- ${i.qty}x ${i.name} (${i.presentation}) = ${fmt(i.qty * i.price)}`);
+      const total = cart.reduce((acc, i) => acc + i.qty * i.price, 0);
+      const msg = [
+        'Hola Vinos y Macerados La Merced, deseo realizar este pedido:',
+        '',
+        ...lines,
+        '',
+        `Total estimado: ${fmt(total)}`,
+        `Nombre/Negocio: ${name}`,
+        `Entrega/Referencia: ${note}`,
+      ].join('\n');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    loadCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
